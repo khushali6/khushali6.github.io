@@ -104,9 +104,12 @@ h2.title{font-size:clamp(28px,3.4vw,36px);line-height:1.05;font-weight:700;lette
 .stats b{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
 
-.demo{max-width:880px;margin:0 auto}
-.demo video{display:block;width:100%;aspect-ratio:16/9;margin-top:12px;background:#111;border:2px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 0 var(--line)}
-.demo__cap{margin-top:14px;color:var(--muted);font-size:15px;max-width:60ch}
+.demo-open{font:inherit;cursor:pointer;margin-left:10px}
+.demo-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.78)}
+.demo-modal__box{width:min(960px,100%);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:8px 8px 0 0 var(--line)}
+.demo-modal__bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 4px 10px;font-weight:600;font-size:15px}
+.demo-modal__bar button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--accent);color:#161616;border-radius:999px;padding:4px 14px;font-weight:600}
+.demo-modal video{display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px}
 .herovid{display:none}
 @media (min-width:1380px){.herovid{display:block;position:absolute;top:50%;right:clamp(20px,3vw,48px);width:clamp(300px,22vw,420px);transform:translateY(-50%);background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 0 var(--line);padding:10px;color:inherit;text-decoration:none;transition:transform .26s var(--ease),box-shadow .26s var(--ease)}
 .herovid:hover{transform:translateY(-50%) translate(-3px,-3px);box-shadow:11px 11px 0 0 var(--line)}
@@ -468,16 +471,9 @@ section{position:relative}
             <ul class="case__list"><li>A <strong>three-script tournament</strong> and a <strong>critic loop</strong> of up to 3 rounds, backed by deterministic rule checks and prompt-injection screening of retrieved web content.</li><li><strong>Higgsfield</strong> text-to-video through its hosted <strong>MCP</strong> server (restricted tool allowlist, OAuth 2.1 with PKCE, quote-first pricing, spend caps, duplicate-job protection), <strong>ElevenLabs</strong> voice-over, and <strong>FFmpeg</strong> assembly.</li><li>A resilient model gateway (retries, circuit breaker, provider fallback), per-brand memory and knowledge graph, and fault-injection tests across all seven video formats.</li></ul>
             <div class="chips"><span class="chip">Multi-agent</span><span class="chip">Higgsfield MCP</span><span class="chip">ElevenLabs</span><span class="chip">LLM-as-judge</span><span class="chip">TypeScript</span></div>
             <a data-dog-reaction="look" class="pill case__go" href="https://ovelle-chi.vercel.app" target="_blank" rel="noopener">Open Ovelle <span aria-hidden="true">↗</span></a>
+            <button type="button" class="pill case__go demo-open" data-demo="assets/video/ovelle-demo.mp4" data-title="Ovelle product demo (1:40, no sound)">Watch demo <span aria-hidden="true">▶</span></button>
           </div>
         </article>
-
-        <div class="demo reveal" id="ovelle-demo">
-          <p class="case__no">Product demo · 1:40 · no sound</p>
-          <video controls playsinline preload="none" poster="assets/video/ovelle-demo-poster.jpg" aria-label="Ovelle product demo: the four agents research a brand, write and critique scripts, and wait for approval before anything paid runs">
-            <source src="assets/video/ovelle-demo.mp4" type="video/mp4">
-          </video>
-          <p class="demo__cap">Ovelle reading a brand's site, pitching ideas, and stopping for approval before any paid generation.</p>
-        </div>
 
         <article class="case reveal" id="meadow" data-dog-reaction="run">
           <a class="shot" href="https://github.com/khushali6/Meadow" target="_blank" rel="noopener" aria-label="Meadow, supervised agentic coding system. Open the GitHub repository">
@@ -724,6 +720,27 @@ section{position:relative}
   var top=document.getElementById('totop');
   function onScroll(){top.classList.toggle('show',window.scrollY>700);}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script>
+(function(){
+  var last;
+  function close(m){var v=m.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}m.remove();document.removeEventListener('keydown',key);if(last)last.focus();}
+  function key(e){var m=document.querySelector('.demo-modal');if(!m)return;if(e.key==='Escape')close(m);}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.demo-open');if(!b)return;
+    last=b;var m=document.createElement('div');m.className='demo-modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',b.getAttribute('data-title'));
+    var box=document.createElement('div');box.className='demo-modal__box';
+    var bar=document.createElement('div');bar.className='demo-modal__bar';
+    var t=document.createElement('span');t.textContent=b.getAttribute('data-title');
+    var x=document.createElement('button');x.type='button';x.textContent='Close';
+    bar.appendChild(t);bar.appendChild(x);
+    var v=document.createElement('video');v.controls=true;v.autoplay=true;v.muted=true;v.playsInline=true;v.src=b.getAttribute('data-demo');
+    box.appendChild(bar);box.appendChild(v);m.appendChild(box);document.body.appendChild(m);
+    x.addEventListener('click',function(){close(m)});
+    m.addEventListener('click',function(ev){if(ev.target===m)close(m)});
+    document.addEventListener('keydown',key);x.focus();
+  });
 })();
 </script>
 </body>
