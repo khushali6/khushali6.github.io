@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/splash-cursor.css">
 <style>
 :root{
   --bg:#f7f5ee; --surface:#ffffff; --ink:#161616; --muted:rgba(22,22,22,.74); --subtle:rgba(22,22,22,.6);
@@ -339,13 +338,6 @@ section{position:relative}
         <li><b>80%</b><span>less review effort</span></li>
         <li><b>20K+</b><span>images per cycle</span></li>
       </ul>
-      <figure class="avatar">
-        <video src="assets/avatar/khushali-avatar.mp4" poster="assets/avatar/khushali-avatar-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Animated avatar of Khushali"></video>
-        <button class="avatar__sound" type="button" aria-pressed="false" aria-label="Unmute avatar" title="Sound">
-          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-        </button>
-      </figure>
     </div>
   </section>
 
@@ -705,32 +697,6 @@ section{position:relative}
   function onScroll(){top.classList.toggle('show',window.scrollY>700);}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
-</script>
-<script src="assets/splash-cursor.js?v=1" defer></script>
-<script>
-window.addEventListener('DOMContentLoaded',function(){
-  /* SplashCursor — options exactly as supplied; theme just follows the site's light/dark switch */
-  var root=document.documentElement;
-  var splash=window.SplashCursor&&SplashCursor({
-    rainbow:false,size:1,force:1,swirl:3,trail:1,clickSplash:true,colorSpeed:1,intensity:1,
-    momentum:1,shading:1,glow:0,quality:'high',intro:true,contained:false,
-    theme:root.getAttribute('data-mode')==='dark'?'dark':'light'
-  });
-  if(splash&&window.MutationObserver){
-    new MutationObserver(function(){splash.settings.light=root.getAttribute('data-mode')!=='dark';})
-      .observe(root,{attributes:true,attributeFilter:['data-mode']});
-  }
-  /* hero avatar: autoplays muted; button toggles sound */
-  var v=document.querySelector('.avatar video'),b=document.querySelector('.avatar__sound');
-  if(v&&b){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
-    b.addEventListener('click',function(){
-      v.muted=!v.muted;if(!v.muted&&v.paused)v.play();
-      b.setAttribute('aria-pressed',String(!v.muted));
-      b.setAttribute('aria-label',v.muted?'Unmute avatar':'Mute avatar');
-    });
-  }
-});
 </script>
 </body>
 </html>
