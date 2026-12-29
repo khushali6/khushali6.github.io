@@ -321,6 +321,11 @@ section{position:relative}
           <span class="cta__text">See the work</span>
           <span class="cta__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
+        <a class="ghost" href="#ovelle">
+          <span class="dot" aria-hidden="true"></span>
+          See Ovelle, my AI video studio
+          <span class="badge">live</span>
+        </a>
         <a class="ghost" href="#meadow">
           <span class="dot" aria-hidden="true"></span>
           Meet Meadow, my coding agent
@@ -435,10 +440,25 @@ section{position:relative}
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Selected work</p>
-        <h2 class="title">Seven things worth opening</h2>
+        <h2 class="title">Eight things worth opening</h2>
         <p>A few things I've actually shipped.</p>
       </div>
       <div class="cases">
+        <article class="case reveal" id="ovelle" data-dog-reaction="run">
+          <a class="shot shot--brag" href="https://ovelle-chi.vercel.app" target="_blank" rel="noopener" aria-label="Ovelle, multi-agent AI video studio. Open the live site">
+            <video class="vid" src="assets/brag/ovelle-brag.mp4" poster="assets/video/ovelle-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          </a>
+          <div>
+            <p class="case__no">Multi-agent AI video generation</p>
+            <h3>Ovelle</h3>
+            <p class="case__tag">A team of four AI agents that turns a brief into a short video</p>
+            <p class="case__lede">Research, scriptwriting, critique and production agents turn a brief or an idea into a vertical brand video. You approve the exact plan before anything paid is generated.</p>
+            <ul class="case__list"><li>A <strong>three-script tournament</strong> and a <strong>critic loop</strong> of up to 3 rounds, backed by deterministic rule checks and prompt-injection screening of retrieved web content.</li><li><strong>Higgsfield</strong> text-to-video through its hosted <strong>MCP</strong> server (restricted tool allowlist, OAuth 2.1 with PKCE, quote-first pricing, spend caps, duplicate-job protection), <strong>ElevenLabs</strong> voice-over, and <strong>FFmpeg</strong> assembly.</li><li>A resilient model gateway (retries, circuit breaker, provider fallback), per-brand memory and knowledge graph, and fault-injection tests across all seven video formats.</li></ul>
+            <div class="chips"><span class="chip">Multi-agent</span><span class="chip">Higgsfield MCP</span><span class="chip">ElevenLabs</span><span class="chip">LLM-as-judge</span><span class="chip">TypeScript</span></div>
+            <a data-dog-reaction="look" class="pill case__go" href="https://ovelle-chi.vercel.app" target="_blank" rel="noopener">Open Ovelle <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
         <article class="case reveal" id="meadow" data-dog-reaction="run">
           <a class="shot" href="https://github.com/khushali6/Meadow" target="_blank" rel="noopener" aria-label="Meadow, supervised agentic coding system. Open the GitHub repository">
             <video id="meadowvid" src="assets/meadow.mp4" poster="assets/meadow-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
