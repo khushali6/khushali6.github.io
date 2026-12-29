@@ -104,6 +104,9 @@ h2.title{font-size:clamp(28px,3.4vw,36px);line-height:1.05;font-weight:700;lette
 .stats b{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
 
+.demo{max-width:880px;margin:0 auto}
+.demo video{display:block;width:100%;aspect-ratio:16/9;margin-top:12px;background:#111;border:2px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 0 var(--line)}
+.demo__cap{margin-top:14px;color:var(--muted);font-size:15px;max-width:60ch}
 .herovid{display:none}
 @media (min-width:1380px){.herovid{display:block;position:absolute;top:50%;right:clamp(20px,3vw,48px);width:clamp(300px,22vw,420px);transform:translateY(-50%);background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 0 var(--line);padding:10px;color:inherit;text-decoration:none;transition:transform .26s var(--ease),box-shadow .26s var(--ease)}
 .herovid:hover{transform:translateY(-50%) translate(-3px,-3px);box-shadow:11px 11px 0 0 var(--line)}
@@ -467,6 +470,14 @@ section{position:relative}
             <a data-dog-reaction="look" class="pill case__go" href="https://ovelle-chi.vercel.app" target="_blank" rel="noopener">Open Ovelle <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+
+        <div class="demo reveal" id="ovelle-demo">
+          <p class="case__no">Product demo · 1:40 · no sound</p>
+          <video controls playsinline preload="none" poster="assets/video/ovelle-demo-poster.jpg" aria-label="Ovelle product demo: the four agents research a brand, write and critique scripts, and wait for approval before anything paid runs">
+            <source src="assets/video/ovelle-demo.mp4" type="video/mp4">
+          </video>
+          <p class="demo__cap">Ovelle reading a brand's site, pitching ideas, and stopping for approval before any paid generation.</p>
+        </div>
 
         <article class="case reveal" id="meadow" data-dog-reaction="run">
           <a class="shot" href="https://github.com/khushali6/Meadow" target="_blank" rel="noopener" aria-label="Meadow, supervised agentic coding system. Open the GitHub repository">
